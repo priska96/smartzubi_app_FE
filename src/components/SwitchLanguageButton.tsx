@@ -14,8 +14,8 @@ export const SwitchLanguageButton = () => {
             variant="contained"
             className="font-bold"
             type="submit"
-            onClick={() => {
-                i18n.changeLanguage(
+            onClick={async () => {
+                await i18n.changeLanguage(
                     i18n.language.toLowerCase().includes('de') ? 'vi' : 'de'
                 );
             }}

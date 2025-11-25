@@ -7,7 +7,7 @@ export const createUserExam = async ({
     exam_id,
     title,
     answered_questions_ids,
-}: CreateUserExamReqData) => {
+}: CreateUserExamReqData): Promise<UserExam> => {
     try {
         const response = await apiAuth.post(
             `/api/user/${user_id}/exam/create`,

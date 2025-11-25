@@ -55,7 +55,11 @@
             "send_button": "Abschicken",
             "situation": "Situation",
             "hint": "Hinweis",
-            "solution_hint": "Lösungshinweis"
+            "solution_hint": "Lösungshinweis",
+            "show_answer": "Antwort anzeigen",
+            "choose_answers": "Wähle ein oder mehrere Antworten aus:",
+            "didnt_know_answer": "Nicht gewusst",
+            "know_answer": "Gewusst"
         }
     },
     "payment": {

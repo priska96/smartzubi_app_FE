@@ -4,6 +4,7 @@ import CancelIcon from '@mui/icons-material/Cancel';
 import { cn } from '@/themes/utils';
 import { OrderCalcAnswer } from '@/app/api/types';
 import { AnswerContentProps } from './types';
+import { useTranslation } from 'react-i18next';
 
 export default function OrderingAnswer({
     currentQuestion,
@@ -13,6 +14,8 @@ export default function OrderingAnswer({
     disabled,
 }: AnswerContentProps) {
     // console.log(answers);
+    const { i18n } = useTranslation();
+    const language = i18n.language;
     return (
         <FormControl
             className="!flex flex-1"
@@ -76,7 +79,9 @@ export default function OrderingAnswer({
                                             [{answer.correct_order}]
                                         </span>
                                     )}
-                                    {answer.answer}
+                                    {language === 'de'
+                                        ? answer.answer
+                                        : answer.answerVN}
                                 </FormLabel>
                             </div>
 

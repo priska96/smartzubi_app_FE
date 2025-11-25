@@ -9,6 +9,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CancelIcon from '@mui/icons-material/Cancel';
 import { cn } from '@/themes/utils';
 import { AnswerContentProps } from './types';
+import { useTranslation } from 'react-i18next';
 
 export function MultipleChoiceAnswer({
     currentQuestion,
@@ -17,6 +18,8 @@ export function MultipleChoiceAnswer({
     result,
     disabled,
 }: AnswerContentProps) {
+    const { t, i18n } = useTranslation();
+    const language = i18n.language;
     const defaultStyle =
         'w-full border border-zinc-400 bg-zinc-100 rounded-lg py-4 pl-2 pr-7 !m-0';
     const selectedStyle = 'border-sky-500 bg-sky-100';
@@ -41,7 +44,7 @@ export function MultipleChoiceAnswer({
             variant="standard"
         >
             <FormLabel component="legend">
-                Waehle ein oder mehrere Antworten aus:
+                {t('exams.exam.choose_answers')}
             </FormLabel>
             <FormGroup className="flex container flex-col gap-y-2">
                 {currentQuestion.answers.map((answer, idx) => {
@@ -98,7 +101,9 @@ export function MultipleChoiceAnswer({
                                 }
                                 label={
                                     <span className="font-bold">
-                                        {answer.answer}
+                                        {language === 'de'
+                                            ? answer.answer
+                                            : answer.answerVN}
                                     </span>
                                 }
                             />

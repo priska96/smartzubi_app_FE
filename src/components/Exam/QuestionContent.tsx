@@ -1,4 +1,4 @@
-import { Question } from '@/app/api/models';
+import { Question, TypeEnum } from '@/app/api/models';
 import {
     Accordion,
     AccordionDetails,
@@ -15,11 +15,16 @@ export default function QuestionContent(props: {
     question: Question;
     hasResult: boolean;
 }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const language = i18n.language;
     return (
         <Container>
             <Typography className="!mb-4" textAlign="center" variant="h2">
-                <span className="mr-2">{props.question.question}</span>
+                <span className="mr-2">
+                    {language === 'de'
+                        ? props.question.question
+                        : props.question.questionVN}
+                </span>
                 <span className="font-bold">
                     ({props.question.points.toString()}Pkt.)
                 </span>
@@ -46,7 +51,9 @@ export default function QuestionContent(props: {
                         {t('exams.exam.hint')}
                     </AccordionSummary>
                     <AccordionDetails className="whitespace-pre-line">
-                        {props.question.hint}
+                        {language === 'de'
+                            ? props.question.hint
+                            : props.question.hintVN}
                     </AccordionDetails>
                 </Accordion>
             )}
@@ -59,7 +66,17 @@ export default function QuestionContent(props: {
                         {t('exams.exam.solution_hint')}
                     </AccordionSummary>
                     <AccordionDetails className="whitespace-pre-line">
-                        <Latex>{props.question.solution_hint}</Latex>
+                        {props.question.type === TypeEnum.calculation ? (
+                            <Latex>
+                                {language === 'de'
+                                    ? props.question.solution_hint
+                                    : props.question.solution_hintVN}
+                            </Latex>
+                        ) : language === 'de' ? (
+                            props.question.solution_hint
+                        ) : (
+                            props.question.solution_hintVN
+                        )}
                     </AccordionDetails>
                 </Accordion>
             )}

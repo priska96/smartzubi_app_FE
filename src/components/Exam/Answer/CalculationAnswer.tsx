@@ -3,6 +3,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CancelIcon from '@mui/icons-material/Cancel';
 import { AnswerContentProps } from './types';
 import { OrderCalcAnswer } from '@/app/api/types';
+import { useTranslation } from 'react-i18next';
 
 export default function CalculationAnswer({
     currentQuestion,
@@ -11,7 +12,8 @@ export default function CalculationAnswer({
     result,
     disabled,
 }: AnswerContentProps) {
-    // console.log(answers);
+    const { i18n } = useTranslation();
+    const language = i18n.language;
     return (
         <FormControl
             className="!flex flex-1"
@@ -36,6 +38,8 @@ export default function CalculationAnswer({
                         val = result.ordered_answer_pairs[answer.id];
                         // console.log(val, answer.answer);
                     }
+                    const answerText =
+                        language === 'de' ? answer.answer : answer.answerVN;
                     return (
                         <div key={idx} className="relative">
                             <div className="flex items-center gap-x-2 w-full border border-zinc-400 bg-zinc-100 rounded-lg py-4 pl-2 pr-7 !m-0">
@@ -69,7 +73,7 @@ export default function CalculationAnswer({
                                 >
                                     {result && (
                                         <span className="mr-3 text-lg">
-                                            [{answer.answer}]
+                                            [{answerText}]
                                         </span>
                                     )}
                                 </FormLabel>
@@ -78,13 +82,13 @@ export default function CalculationAnswer({
                             {result &&
                                 val &&
                                 val.replace(/\s+/g, '') ===
-                                    answer.answer.replace(/\s+/g, '') && (
+                                    answerText.replace(/\s+/g, '') && (
                                     <CheckCircleIcon className="absolute right-[8px] top-[8px] text-green-400" />
                                 )}
                             {result &&
                                 val &&
                                 val.replace(/\s+/g, '') !==
-                                    answer.answer.replace(/\s+/g, '') && (
+                                    answerText.replace(/\s+/g, '') && (
                                     <CancelIcon className="absolute right-[8px] top-[8px] text-red-400" />
                                 )}
                         </div>

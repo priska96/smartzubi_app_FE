@@ -2,6 +2,7 @@ export interface Answer {
     id: number;
     created_at: Date;
     answer: string;
+    answerVN: string;
     correct: boolean;
     correct_order: number | null;
     points: number;
@@ -10,6 +11,7 @@ export interface Answer {
 }
 export enum TypeEnum {
     multiple_choice = 'multiple_choice',
+    flash_card = 'flash_card',
     ordering = 'ordering',
     calculation = 'calculation',
 }
@@ -18,12 +20,17 @@ export interface Question {
     id: number;
     created_at: Date;
     title: string;
+    category: string;
+    topic: string;
     question: string;
+    questionVN: string;
     points: number;
     type: TypeEnum;
     situation: string | null;
     hint: string | null;
+    hintVN: string | null;
     solution_hint: string | null;
+    solution_hintVN: string | null;
     answers: Answer[];
     answer_id: number;
     exam: Exam;

@@ -55,7 +55,11 @@
             "send_button": "Gửi",
             "situation": "Tình huống",
             "hint": "Gợi ý",
-            "solution_hint": "Gợi ý giải pháp"
+            "solution_hint": "Gợi ý giải pháp",
+            "show_answer": "Hiển thị câu trả lời",
+            "choose_answers": "Chọn một hoặc nhiều câu trả lời:",
+            "didnt_know_answer": "Không biết",
+            "know_answer": "Biết"
         }
     },
     "payment": {

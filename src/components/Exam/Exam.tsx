@@ -15,7 +15,9 @@ import { ExamBottomNavigator } from './ExamBottomNavigator';
 import { Timer } from './Timer';
 
 export function Quiz({ exam_id }: { exam_id?: string }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const language = i18n.language;
+    console.log('Current language:', language);
     const user = useAuthUser();
     const { initializeChatRoom } = useChatBotStore();
 
@@ -57,7 +59,9 @@ export function Quiz({ exam_id }: { exam_id?: string }) {
                         console.error('Error in handleSubmit:', error);
                     }
                 };
-                submitForm();
+                submitForm()
+                    .then()
+                    .catch((error) => console.error(error));
             }
         },
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -93,6 +97,11 @@ export function Quiz({ exam_id }: { exam_id?: string }) {
         answerId: number,
         answerText?: string
     ) => {
+        if (question.type === TypeEnum.flash_card) {
+            setAnswers((prevAnswers) =>
+                setMCAnswers(prevAnswers, question.id, answerId)
+            );
+        }
         if (question.type === TypeEnum.multiple_choice) {
             setAnswers((prevAnswers) =>
                 setMCAnswers(prevAnswers, question.id, answerId)
@@ -114,7 +123,7 @@ export function Quiz({ exam_id }: { exam_id?: string }) {
     };
     const currentQuestion = exam?.questions[currentQuestionIndex];
 
-    // console.log(exam);
+    console.log(result);
     return (
         <>
             {exam && (
